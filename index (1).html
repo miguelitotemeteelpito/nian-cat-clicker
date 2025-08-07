@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Nyan Cat Clicker</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: 'Comic Sans MS', sans-serif;
+      background: linear-gradient(to bottom, #111, #444);
+      color: white;
+      margin-top: 50px;
+    }
+
+    #nyanBtn {
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    #nyanImg {
+      width: 200px;
+      transition: transform 0.1s;
+    }
+
+    #nyanImg:active {
+      transform: scale(0.95);
+    }
+
+    #upgradeButton, #boostButton {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #ff66cc;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      color: white;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    #stockTicker {
+      margin-top: 40px;
+      font-size: 18px;
+      color: #00ffcc;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🌈 Nyan Cat Clicker 🐱</h1>
+  <p>Arcoíris recolectados: <span id="count">0</span></p>
+
+  <button id="nyanBtn">
+    <img src="https://upload.wikimedia.org/wikipedia/en/1/12/Nyan_cat_250px_frame.PNG" id="nyanImg" alt="Nyan Cat">
+  </button>
+
+  <br>
+
+  <button id="upgradeButton">Mejorar (+1 por clic) - 10 arcoíris</button>
+  <button id="boostButton">Comprar Boost de Clic x2 (Precio ligado al mercado)</button>
+
+  <div id="stockTicker">Cargando precios del mercado...</div>
+
+  <script>
+    let rainbowCount = 0;
+    let power = 1;
+    let stockPrice = 0;
+
+    const countDisplay = document.getElementById("count");
+    const upgradeBtn = document.getElementById("upgradeButton");
+    const nyanBtn = document.getElementById("nyanBtn");
+    const stockTicker = document.getElementById("stockTicker");
+    const boostBtn = document.getElementById("boostButton");
+
+    nyanBtn.onclick = () => {
+      rainbowCount += power;
+      countDisplay.textContent = rainbowCount;
+    };
+
+    upgradeBtn.onclick = () => {
+      const cost = power * 10;
+      if (rainbowCount >= cost) {
+        rainbowCount -= cost;
+        power += 1;
+        countDisplay.textContent = rainbowCount;
+        upgradeBtn.textContent = `Mejorar (+${power} por clic) - ${power * 10} arcoíris`;
+      } else {
+        alert("¡Necesitas más arcoíris para mejorar!");
+      }
+    };
+
+    // Boost ligado al precio actual del "stock"
+    boostBtn.onclick = () => {
+      const boostCost = Math.floor(stockPrice);
+      if (rainbowCount >= boostCost) {
+        rainbowCount -= boostCost;
+        power *= 2;
+        countDisplay.textContent = rainbowCount;
+        boostBtn.disabled = true;
+        boostBtn.textContent = "Boost activado (x2 clic)";
+      } else {
+        alert(`¡Necesitas ${boostCost} arcoíris para comprar el boost!`);
+      }
+    };
+
+    // Simulador de stock ficticio que cambia cada 5 minutos
+    const stockSymbols = ["NYN", "RAIN", "MEOW", "STAR", "PUFF"];
+    function updateStock() {
+      const symbol = stockSymbols[Math.floor(Math.random() * stockSymbols.length)];
+      stockPrice = (Math.random() * 1000).toFixed(2);
+      const timestamp = new Date().toLocaleTimeString();
+      stockTicker.textContent = `🌈 Stock: ${symbol} - ${stockPrice} arcoíris (Actualizado a las ${timestamp})`;
+    }
+
+    updateStock();
+    setInterval(updateStock, 5 * 60 * 1000); // cada 5 minutos
+  </script>
+
+</body>
+</html>
